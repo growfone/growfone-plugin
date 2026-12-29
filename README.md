@@ -28,7 +28,7 @@ Growfone is a business phone system for calls, SMS, WhatsApp, email, contacts an
 
 ## Get started
 
-1. Add the plugin. In Claude Code: `/plugin install growfone --marketplace CodeintelliTech/growfone-plugin`
+1. Add the plugin. In Claude Code: `/plugin install growfone --marketplace growfone/growfone-plugin`
 2. Connect Growfone, sign in, and choose the workspace and what Claude may do.
 3. Ask for your daily briefing.
 

@@ -9,7 +9,7 @@
     "url": "https://www.growfone.com"
   },
   "homepage": "https://www.growfone.com/mcp",
-  "repository": "https://github.com/CodeintelliTech/growfone-plugin",
+  "repository": "https://github.com/growfone/growfone-plugin",
   "license": "MIT",
   "keywords": [
     "business-phone",
