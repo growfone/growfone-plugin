@@ -20,7 +20,7 @@
     "sales",
     "crm"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.growfone.com/mcp/guide",
   "supportUrl": "https://www.growfone.com/contact",
   "privacyPolicyUrl": "https://www.growfone.com/privacy-policy",
