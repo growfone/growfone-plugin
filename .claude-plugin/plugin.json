@@ -1,7 +1,7 @@
 {
   "name": "growfone",
   "displayName": "Growfone",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your business phone in Claude. Catch up on missed calls, prepare for the next one, reply by SMS, WhatsApp or email, review your leads and plan calling campaigns for your team.",
   "author": {
     "name": "Growfone",
@@ -9,7 +9,7 @@
     "url": "https://www.growfone.com"
   },
   "homepage": "https://www.growfone.com/mcp",
-  "repository": "https://github.com/CodeintelliTech/growfone-plugin",
+  "repository": "https://github.com/growfone/growfone-plugin",
   "license": "MIT",
   "keywords": [
     "business-phone",
