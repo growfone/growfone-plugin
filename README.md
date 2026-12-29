@@ -59,6 +59,16 @@ You need a Growfone account. If you use the Growfone connector already, the plug
 - **It can't delete anything**, make payments or read your email inbox. It doesn't start AI phone calls.
 - **Messages and calls use your Growfone credits**, as they do in the app.
 
+## Recorded calls
+
+Growfone can record and transcribe your team's calls. This is how the other person is told:
+
+- **They call you.** Before the conversation starts, a spoken notice says that the call may be recorded. It is on by default. You can also ask callers to press 1 to agree; if they don't, the conversation isn't recorded.
+- **You call them in a campaign.** After they say hello, a spoken notice says who is calling and that the call is recorded. It is on by default.
+- **You dial them yourself, or start a recording during a call.** Growfone plays no notice here, so you tell the person yourself before you go on. `call-prep` puts this sentence first in your preparation. If they say no, stop the recording. You can also turn recording off for a phone number.
+
+Keep the notices on: many countries and states require them. The plugin itself records nothing. It reads the summaries and transcripts that Growfone already has, if your role allows it.
+
 ## Data
 
 The plugin holds instructions, pictures and the address of the Growfone connector, `https://mcp.growfone.com/mcp`. It has no scripts, runs nothing on your computer and stores nothing. When Claude uses Growfone, the details needed for that request go to Growfone, and the answer comes back to Claude. That can include contacts, call summaries and transcripts, messages, leads and calendar entries. See the [privacy policy](https://www.growfone.com/privacy-policy).

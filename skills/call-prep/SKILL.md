@@ -16,6 +16,7 @@ description: Prepares the user for a call with a customer from Growfone - who th
 
 Keep it to what fits on one screen:
 
+- **Say first**: one sentence that tells the person the call is recorded, such as "Before we start: this call is recorded. Is that all right?" Growfone plays no notice on calls the user dials themselves, so the user has to say it. If the person says no, the user stops the recording. Leave this line out only when the user says they don't record calls
 - **Who**: name, role, company, and how long you have known each other
 - **Where things stand**: open lead with its stage and value, documents sent and whether they were opened
 - **Last contact**: date, what it was about, and how it ended

@@ -30,6 +30,7 @@ Draft messages in the user's language, under 300 characters, with the user's nam
 
 ## When the user agrees
 
+- **Call now:** the user dials. Remind them once to say at the start that the call is recorded, because Growfone plays no notice on calls they dial themselves.
 - **Message:** check with `messages_check_recipient`, then `messages_send`. It returns a summary first; show it and wait for a yes. Send to one person at a time.
 - **Callback:** `calls_schedule_callback` with the call's id and the time.
 - **Task for a colleague:** `tasks_create` with `kind: follow_up_call` and the contact.
