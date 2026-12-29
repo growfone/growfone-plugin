@@ -1,0 +1,17 @@
+{
+  "name": "growfone",
+  "description": "Growfone, the business phone system, for Claude",
+  "owner": {
+    "name": "Growfone",
+    "email": "support@growfone.com"
+  },
+  "plugins": [
+    {
+      "name": "growfone",
+      "source": "./",
+      "description": "Your business phone in Claude: calls, SMS, WhatsApp, email and leads.",
+      "category": "productivity",
+      "homepage": "https://www.growfone.com/mcp"
+    }
+  ]
+}

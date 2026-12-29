@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "growfone": {
+      "type": "http",
+      "url": "https://mcp.growfone.com/mcp"
+    }
+  }
+}
