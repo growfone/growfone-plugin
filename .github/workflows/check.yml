@@ -60,6 +60,7 @@ jobs:
 
           allowed = re.compile(
               r"skills/[a-z-]+/SKILL\.md|\.claude-plugin/(plugin|marketplace)\.json|\.claude-plugin/icon\.png|\.mcp\.json"
+              r"|assets/(banner|skills|approval)\.png"
               r"|[A-Z]+\.md|LICENSE|\.gitignore|\.github/.+\.(md|yml)|\.github/CODEOWNERS"
           )
           secret = re.compile(r"(gh[pousr]_|sk-|sk_live_|AKIA|xox[abp]-)[A-Za-z0-9_-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY")
@@ -68,6 +69,10 @@ jobs:
                   problems.append(f"{name}: this kind of file isn't part of the plugin")
               elif not name.endswith(".png") and secret.search(Path(name).read_text(encoding="utf-8")):
                   problems.append(f"{name}: looks like it holds a key")
+
+          for target in re.findall(r"\]\(([^)\s]+)\)", Path("README.md").read_text(encoding="utf-8")):
+              if not target.startswith("https://") and not Path(target).is_file():
+                  problems.append(f"README.md: {target} isn't here")
 
           print("\n".join(problems) or f"All good: {len(skills)} skills")
           sys.exit(bool(problems))
