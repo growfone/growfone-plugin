@@ -12,6 +12,6 @@ Thank you for helping to make the plugin better.
 2. Make your change on a branch or in a fork, and open a pull request to `main`.
 3. The checks must pass and an owner must approve. Nobody pushes to `main` directly.
 
-Skills are plain text in `skills/<name>/SKILL.md`. Keep them short, name only tools that the Growfone connector has, and keep the rule that nothing is sent, started or changed without the user's yes. We don't accept scripts, hooks, dependencies or other servers.
+Skills are plain text in `plugins/growfone/skills/<name>/SKILL.md`. Keep them short, name only tools that the Growfone connector has, and keep the rule that nothing is sent, started or changed without the user's yes. The plugin's folder has no pictures other than its icon. We don't accept scripts, hooks, dependencies or other servers.
 
 By contributing you agree that your change is published under the [MIT licence](LICENSE). Be kind and stay on the subject; we remove what isn't.
