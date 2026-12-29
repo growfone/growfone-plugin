@@ -1,0 +1,73 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Manifest, connector, skills and files
+        shell: python3 -I {0}
+        run: |
+          import json, re, subprocess, sys
+          from pathlib import Path
+
+          problems = []
+
+          def load(path):
+              try:
+                  return json.loads(Path(path).read_text(encoding="utf-8"))
+              except (OSError, ValueError) as error:
+                  problems.append(f"{path}: {error}")
+                  return {}
+
+          plugin = load(".claude-plugin/plugin.json")
+          load(".claude-plugin/marketplace.json")
+          for key in ("name", "version", "description", "author", "license"):
+              if not plugin.get(key):
+                  problems.append(f"plugin.json: {key} is missing")
+          if plugin.get("version") and f"## {plugin['version']}\n" not in Path("CHANGELOG.md").read_text(encoding="utf-8"):
+              problems.append("CHANGELOG.md: this version has no entry")
+
+          server = {"growfone": {"type": "http", "url": "https://mcp.growfone.com/mcp"}}
+          if load(".mcp.json").get("mcpServers") != server:
+              problems.append(".mcp.json: only the Growfone connector belongs here")
+
+          skills = sorted(Path("skills").glob("*/SKILL.md"))
+          for skill in skills:
+              head = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", skill.read_text(encoding="utf-8"))
+              if not head:
+                  problems.append(f"{skill}: name and description must come first")
+              elif head[1] != skill.parent.name or len(head[2]) > 1024:
+                  problems.append(f"{skill}: name isn't the folder's, or the description is too long")
+          if not skills:
+              problems.append("skills: none found")
+
+          allowed = re.compile(
+              r"skills/[a-z-]+/SKILL\.md|\.claude-plugin/(plugin|marketplace)\.json|\.claude-plugin/icon\.png|\.mcp\.json"
+              r"|[A-Z]+\.md|LICENSE|\.gitignore|\.github/.+\.(md|yml)|\.github/CODEOWNERS"
+          )
+          secret = re.compile(r"(gh[pousr]_|sk-|sk_live_|AKIA|xox[abp]-)[A-Za-z0-9_-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY")
+          for name in subprocess.run(["git", "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines():
+              if not allowed.fullmatch(name):
+                  problems.append(f"{name}: this kind of file isn't part of the plugin")
+              elif not name.endswith(".png") and secret.search(Path(name).read_text(encoding="utf-8")):
+                  problems.append(f"{name}: looks like it holds a key")
+
+          print("\n".join(problems) or f"All good: {len(skills)} skills")
+          sys.exit(bool(problems))

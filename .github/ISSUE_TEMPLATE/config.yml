@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with your Growfone account, numbers or billing
+    url: https://www.growfone.com/contact
+    about: Our support team answers here. Please don't post account details in a public issue.
+  - name: Report a security problem
+    url: https://github.com/CodeintelliTech/growfone-plugin/security/policy
+    about: Please report it privately, not as an issue.

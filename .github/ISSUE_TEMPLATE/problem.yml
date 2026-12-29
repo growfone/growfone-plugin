@@ -1,0 +1,50 @@
+name: Something doesn't work
+description: A skill or the connection doesn't do what it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out phone numbers, customer names, messages and account details.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Connecting or signing in
+        - daily-briefing
+        - missed-call-follow-up
+        - call-prep
+        - call-wrap-up
+        - customer-message
+        - send-document
+        - pipeline-review
+        - calling-campaign
+        - business-report
+        - build-automation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you ask, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did you use it?
+      placeholder: Web, desktop, phone or terminal
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: This report has no customer data, passwords or keys
+          required: true

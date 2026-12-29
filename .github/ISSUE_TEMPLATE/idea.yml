@@ -1,0 +1,22 @@
+name: Idea
+description: Suggest a new skill or a better way for one to work
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What are you trying to get done?
+      description: Describe the job, for example "I want to know which quotes nobody answered".
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: This idea has no customer data, passwords or keys
+          required: true
