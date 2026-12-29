@@ -36,19 +36,20 @@ jobs:
                   problems.append(f"{path}: {error}")
                   return {}
 
-          plugin = load(".claude-plugin/plugin.json")
+          home = "plugins/growfone"
+          plugin = load(f"{home}/.claude-plugin/plugin.json")
           load(".claude-plugin/marketplace.json")
           for key in ("name", "version", "description", "author", "license"):
               if not plugin.get(key):
                   problems.append(f"plugin.json: {key} is missing")
-          if plugin.get("version") and f"## {plugin['version']}\n" not in Path("CHANGELOG.md").read_text(encoding="utf-8"):
+          if plugin.get("version") and f"## {plugin['version']}\n" not in Path(f"{home}/CHANGELOG.md").read_text(encoding="utf-8"):
               problems.append("CHANGELOG.md: this version has no entry")
 
           server = {"growfone": {"type": "http", "url": "https://mcp.growfone.com/mcp"}}
-          if load(".mcp.json").get("mcpServers") != server:
+          if load(f"{home}/.mcp.json").get("mcpServers") != server:
               problems.append(".mcp.json: only the Growfone connector belongs here")
 
-          skills = sorted(Path("skills").glob("*/SKILL.md"))
+          skills = sorted(Path(f"{home}/skills").glob("*/SKILL.md"))
           for skill in skills:
               head = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", skill.read_text(encoding="utf-8"))
               if not head:
@@ -59,8 +60,8 @@ jobs:
               problems.append("skills: none found")
 
           allowed = re.compile(
-              r"skills/[a-z-]+/SKILL\.md|\.claude-plugin/(plugin|marketplace)\.json|\.claude-plugin/icon\.png|\.mcp\.json"
-              r"|assets/(banner|skills|approval)\.png"
+              r"plugins/growfone/(skills/[a-z-]+/SKILL\.md|\.claude-plugin/(plugin\.json|icon\.png)|\.mcp\.json|[A-Z]+\.md|LICENSE)"
+              r"|\.claude-plugin/marketplace\.json|assets/(banner|skills|approval)\.png"
               r"|[A-Z]+\.md|LICENSE|\.gitignore|\.github/.+\.(md|yml)|\.github/CODEOWNERS"
           )
           secret = re.compile(r"(gh[pousr]_|sk-|sk_live_|AKIA|xox[abp]-)[A-Za-z0-9_-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY")
@@ -70,9 +71,14 @@ jobs:
               elif not name.endswith(".png") and secret.search(Path(name).read_text(encoding="utf-8")):
                   problems.append(f"{name}: looks like it holds a key")
 
-          for target in re.findall(r"\]\(([^)\s]+)\)", Path("README.md").read_text(encoding="utf-8")):
-              if not target.startswith("https://") and not Path(target).is_file():
-                  problems.append(f"README.md: {target} isn't here")
+          for page in (Path("README.md"), Path(home, "README.md")):
+              for target in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+                  if not target.startswith("https://") and not (page.parent / target).exists():
+                      problems.append(f"{page}: {target} isn't here")
+
+          for page in Path(home).rglob("*.md"):
+              if re.search(r"\.(png|jpe?g|gif|webp|svg)\b", page.read_text(encoding="utf-8")):
+                  problems.append(f"{page}: Claude's directory refuses a plugin whose text names a picture")
 
           print("\n".join(problems) or f"All good: {len(skills)} skills")
           sys.exit(bool(problems))

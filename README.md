@@ -71,7 +71,7 @@ Keep the notices on: many countries and states require them. The plugin itself r
 
 ## Data
 
-The plugin holds instructions, pictures and the address of the Growfone connector, `https://mcp.growfone.com/mcp`. It has no scripts, runs nothing on your computer and stores nothing. When Claude uses Growfone, the details needed for that request go to Growfone, and the answer comes back to Claude. That can include contacts, call summaries and transcripts, messages, leads and calendar entries. See the [privacy policy](https://www.growfone.com/privacy-policy).
+The plugin is the folder [`plugins/growfone`](plugins/growfone). It holds instructions and the address of the Growfone connector, `https://mcp.growfone.com/mcp`. It has no scripts, runs nothing on your computer and stores nothing. When Claude uses Growfone, the details needed for that request go to Growfone, and the answer comes back to Claude. That can include contacts, call summaries and transcripts, messages, leads and calendar entries. See the [privacy policy](https://www.growfone.com/privacy-policy).
 
 ## Help
 
