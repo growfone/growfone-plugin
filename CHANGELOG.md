@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+The README says how people on recorded calls are told. `call-prep` and `missed-call-follow-up` remind you to say it on calls you dial yourself, because Growfone plays no notice there.
+
 ## 1.0.1
 
 The plugin lives at growfone/growfone-plugin now. The README has pictures, and the skills are grouped by when you need them. The skills themselves are unchanged.
